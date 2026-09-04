@@ -13,5 +13,7 @@ import lombok.NoArgsConstructor;
 public class UsuarioResponse {
     private long id;
     private String nome;
-    private Tarefa tarefa;
+
+
+
 }

@@ -19,14 +19,13 @@ public class UsuarioService {
 
     public String criarUsuario(UsuarioRequest u){
         Usuario usuario = new Usuario();
-        usuario.setNome(usuario.getNome());
-        usuario.setTarefa(usuario.getTarefa());
+        usuario.setNome(u.getNome());
         usuarioRepository.save(usuario);
         return "usuario criado com sucesso";
     }
 
     public List<UsuarioResponse> mostrarUsuario(){
-        return usuarioRepository.findAll().stream().map(usuario -> new UsuarioResponse(usuario.getId(), usuario.getNome(), usuario.getTarefa())).toList();
+        return usuarioRepository.findAll().stream().map(usuario -> new UsuarioResponse(usuario.getId(), usuario.getNome())).toList();
     }
 
 

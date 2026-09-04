@@ -16,11 +16,8 @@ public class Usuario {
     private long id;
     @NotBlank
     private String nome;
-    @OneToMany(cascade = CascadeType.ALL)
-    private Tarefa tarefa;
 
-    public Usuario(String nome, Tarefa tarefa) {
+    public Usuario(String nome) {
         this.nome = nome;
-        this.tarefa = tarefa;
     }
 }

@@ -19,8 +19,8 @@ public class TarefaRequest {
     private String descricao;
     @Enumerated(EnumType.STRING)
     private Prioridade prioridade;
-    @Enumerated(EnumType.STRING)
     private Date dtEntrega;
+    @Enumerated(EnumType.STRING)
     private Status status;
     private long idUsuario;
 }

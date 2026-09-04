@@ -11,11 +11,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class UsuarioRequest {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
     @NotBlank
     private String nome;
-    @OneToMany(cascade = CascadeType.ALL)
-    private Tarefa tarefa;
 }

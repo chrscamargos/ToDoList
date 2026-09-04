@@ -1,6 +1,8 @@
 package com.biolab.todolist.service;
 
 import com.biolab.todolist.DTO.TarefaRequest;
+import com.biolab.todolist.DTO.TarefaResponse;
+import com.biolab.todolist.DTO.UsuarioResponse;
 import com.biolab.todolist.entities.Tarefa;
 import com.biolab.todolist.entities.Usuario;
 import com.biolab.todolist.entities.enums.Status;
@@ -10,6 +12,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class TarefaService {
@@ -25,10 +28,10 @@ public class TarefaService {
         Usuario usuario = usuarioRepository.findById(t.getIdUsuario()).orElseThrow();
         Tarefa tarefa = new Tarefa();
         tarefa.setUsuario(usuario);
-        tarefa.setNomeTarefa(tarefa.getNomeTarefa());
-        tarefa.setDescricao(tarefa.getDescricao());
-        tarefa.setPrioridade(tarefa.getPrioridade());
-        tarefa.setDtEntrega(tarefa.getDtEntrega());
+        tarefa.setNomeTarefa(t.getNomeTarefa());
+        tarefa.setDescricao(t.getDescricao());
+        tarefa.setPrioridade(t.getPrioridade());
+        tarefa.setDtEntrega(t.getDtEntrega());
         tarefa.setDtCriacao(LocalDateTime.now());
         tarefa.setStatus(Status.PENDENTE);
         tarefaRepository.save(tarefa);
@@ -50,6 +53,10 @@ public class TarefaService {
         alterarTarefa.setDtEntrega(request.getDtEntrega());
         tarefaRepository.save(alterarTarefa);
         return "tarefa editada com sucesso";
+    }
+
+    public List<TarefaResponse> mostrarTarefa(){
+        return tarefaRepository.findAll().stream().map(tarefa -> new TarefaResponse(tarefa.getId(), tarefa.getNomeTarefa(), tarefa.getDescricao(), tarefa.getPrioridade(), tarefa.getStatus())).toList();
     }
 
 
